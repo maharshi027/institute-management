@@ -41,8 +41,10 @@ export default function AddBatch() {
   const navigate = useNavigate();
 
   const handleThumbnail = (e) => {
-    setThumbnail(e.target.files[0]);
-    setThumbnailUrl(URL.createObjectURL(e.target.files[0]));
+    const file = e.target.files[0];
+    if (!file) return;
+    setThumbnail(file);
+    setThumbnailUrl(URL.createObjectURL(file));
   };
 
   const submitHandler = async (e) => {
@@ -69,7 +71,7 @@ export default function AddBatch() {
               Authorization: "Bearer " + localStorage.getItem("token"),
               "Content-Type": "multipart/form-data",
             },
-          },
+          }
         );
 
         toast.success("Batch updated successfully!");
@@ -77,7 +79,10 @@ export default function AddBatch() {
         navigate(`/dashboard/batch-details/${location.state.batchData._id}`);
       } catch (error) {
         setLoading(false);
-        const errMsg = error.response?.data?.error || error.response?.data?.msg || "Something went wrong...";
+        const errMsg =
+          error.response?.data?.error ||
+          error.response?.data?.msg ||
+          "Something went wrong...";
         toast.error(errMsg);
       }
     } else {
@@ -90,7 +95,7 @@ export default function AddBatch() {
               Authorization: "Bearer " + localStorage.getItem("token"),
               "Content-Type": "multipart/form-data",
             },
-          },
+          }
         );
 
         toast.success("New Batch added successfully!");
@@ -98,7 +103,10 @@ export default function AddBatch() {
         navigate("/dashboard/batches");
       } catch (error) {
         setLoading(false);
-        const errMsg = error.response?.data?.error || error.response?.data?.msg || "Something went wrong...";
+        const errMsg =
+          error.response?.data?.error ||
+          error.response?.data?.msg ||
+          "Something went wrong...";
         toast.error(errMsg);
       }
     }
@@ -144,87 +152,116 @@ export default function AddBatch() {
 
   return (
     <div className="add-batch-container">
-      <form onSubmit={submitHandler} className="batch-form">
+      <form onSubmit={submitHandler} className="batch-form batch-form-compact">
         <h1>{location.state ? "Edit Batch" : "Add New Batch"}</h1>
 
-        <label>Batch Name</label>
-        <input
-          type="text"
-          value={batchName}
-          onChange={(e) => setBatchName(e.target.value)}
-          required
-        />
+        <div className="form-split-grid">
+          <div className="form-fields-col">
+            <div className="form-row-2">
+              <div className="field-group">
+                <label>Batch Name</label>
+                <input
+                  type="text"
+                  value={batchName}
+                  onChange={(e) => setBatchName(e.target.value)}
+                  placeholder="e.g. Class 12 Chemistry"
+                  required
+                />
+              </div>
 
-        <label>Price</label>
-        <input
-          type="number"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-          required
-        />
+              <div className="field-group">
+                <label>Price (₹)</label>
+                <input
+                  type="number"
+                  value={price}
+                  onChange={(e) => setPrice(e.target.value)}
+                  placeholder="e.g. 1200"
+                  required
+                />
+              </div>
+            </div>
 
-        <label>Description</label>
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          required
-        />
+            <div className="form-row-2">
+              <div className="field-group">
+                <label>Starting Date (DD-MM-YYYY)</label>
+                <input
+                  type="text"
+                  placeholder="DD-MM-YYYY"
+                  value={startingDate}
+                  onChange={(e) => {
+                    let v = e.target.value.replace(/[^\d]/g, "");
 
-        <label>Starting Date (DD-MM-YYYY)</label>
-        <input
-          type="text"
-          placeholder="DD-MM-YYYY"
-          value={startingDate}
-          onChange={(e) => {
-            let v = e.target.value.replace(/[^\d]/g, "");
+                    if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
+                    if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
 
-            if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
-            if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
+                    if (v.length === 10) {
+                      v = validateStartingDate(v);
+                    }
 
-            if (v.length === 10) {
-              v = validateStartingDate(v);
-            }
+                    setStartingDate(v);
+                  }}
+                  required
+                />
+              </div>
 
-            setStartingDate(v);
-          }}
-          required
-        />
+              <div className="field-group">
+                <label>End Date (DD-MM-YYYY)</label>
+                <input
+                  type="text"
+                  placeholder="DD-MM-YYYY"
+                  value={endDate}
+                  onChange={(e) => {
+                    let v = e.target.value.replace(/[^\d]/g, "");
 
-        <label>End Date (DD-MM-YYYY)</label>
-        <input
-          type="text"
-          placeholder="DD-MM-YYYY"
-          value={endDate}
-          onChange={(e) => {
-            let v = e.target.value.replace(/[^\d]/g, "");
+                    if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
+                    if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
 
-            if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
-            if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
+                    if (v.length === 10) {
+                      v = validateEndDate(v);
+                    }
 
-            if (v.length === 10) {
-              v = validateEndDate(v);
-            }
+                    setEndDate(v);
+                  }}
+                  required
+                />
+              </div>
+            </div>
 
-            setEndDate(v);
-          }}
-          required
-        />
+            <div className="field-group">
+              <label>Description</label>
+              <textarea
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Short overview of batch timings and syllabus"
+                required
+              />
+            </div>
+          </div>
 
-        <label>Upload Thumbnail</label>
-        <input
-          type="file"
-          accept="image/*"
-          ref={fileRef}
-          onChange={handleThumbnail}
-          required={!location.state}
-        />
-        {thumbnailUrl && (
-          <img src={thumbnailUrl} alt="thumbnail" className="thumbnail-preview" />
-        )}
+          <div className="form-media-col">
+            <label>Upload Thumbnail</label>
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileRef}
+              onChange={handleThumbnail}
+              required={!location.state}
+            />
+            {thumbnailUrl ? (
+              <img
+                src={thumbnailUrl}
+                alt="thumbnail"
+                className="thumbnail-preview"
+              />
+            ) : (
+              <div className="media-placeholder">Thumbnail Preview</div>
+            )}
+          </div>
+        </div>
 
-        <button type="submit" className="batch-btn">
+        <button type="submit" className="batch-btn" disabled={loading}>
           {loading && <Circles className="loading" />}
-          Submit
+          {location.state ? "Update Batch" : "Create Batch"}
         </button>
       </form>
     </div>

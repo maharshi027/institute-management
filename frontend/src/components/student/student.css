@@ -3,53 +3,84 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 8px 0 24px;
+  padding: 4px 0 12px;
 }
 
 .student-form {
   width: 100%;
-  max-width: 500px;
+  max-width: 860px;
   background: #ffffff;
-  padding: 28px;
+  padding: 20px 24px;
   border-radius: 20px;
   border: 1px solid #e0e7ff;
   box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .student-form h1 {
   text-align: center;
-  margin-bottom: 8px;
-  font-size: 22px;
+  margin-bottom: 2px;
+  font-size: 20px;
   font-weight: 800;
   color: #1e2440;
 }
 
+.student-form .form-split-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.student-form .form-fields-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-form .form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.student-form .field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.student-form .form-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .student-form label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: #475569;
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .student-form input,
 .student-form textarea,
 .batch-select {
   width: 100%;
-  padding: 10px 14px;
+  padding: 8px 12px;
   border: 1px solid #c7d2fe;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #f8fafc;
-  font-size: 14px;
+  font-size: 13.5px;
   outline: none;
   transition: all 0.2s ease;
 }
 
 .student-form textarea {
-  height: 75px;
-  resize: vertical;
+  height: 68px;
+  resize: none;
 }
 
 .student-form input:focus,
@@ -65,17 +96,32 @@
 }
 
 .preview-img {
-  width: 120px;
-  height: 120px;
+  width: 100%;
+  height: 155px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 2px solid #e0e7ff;
+  background: #f8fafc;
+}
+
+.student-form .media-placeholder {
+  width: 100%;
+  height: 155px;
+  border-radius: 12px;
+  border: 1.5px dashed #c7d2fe;
+  background: #f8fafc;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .student-btn {
   width: 100%;
-  padding: 12px;
-  margin-top: 8px;
+  padding: 10px 16px;
+  margin-top: 2px;
   border: none;
   background: linear-gradient(90deg, #7c3aed, #4f46e5);
   color: white;
@@ -92,6 +138,13 @@
 
 .student-btn:hover {
   opacity: 0.94;
+}
+
+@media (max-width: 768px) {
+  .student-form .form-split-grid,
+  .student-form .form-row-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ============================ Get all students list table ========================= */

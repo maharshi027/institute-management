@@ -15,18 +15,16 @@ export default function AddStudent() {
   const [avatarUrl, setAvatarUrl] = useState("");
 
   const location = useLocation();
-
   const [loading, setLoading] = useState(false);
-
   const fileRef = useRef(null);
 
   const handleAvatar = (e) => {
-    setAvatar(e.target.files[0]);
-    setAvatarUrl(URL.createObjectURL(e.target.files[0]));
+    const file = e.target.files[0];
+    if (!file) return;
+    setAvatar(file);
+    setAvatarUrl(URL.createObjectURL(file));
   };
   const navigate = useNavigate();
-
-  // ========================= Get batches for the option list of batches =================================
 
   const [batchList, setBatchList] = useState([]);
   useEffect(() => {
@@ -50,7 +48,7 @@ export default function AddStudent() {
     getBatches();
   }, [location]);
 
-  const getBatches = async (e) => {
+  const getBatches = async () => {
     await axios
       .get(`${import.meta.env.VITE_REACT_BACKEND_URL}/batch/batch-details`, {
         headers: {
@@ -93,14 +91,17 @@ export default function AddStudent() {
           }
         );
 
-        toast.success("student details updated !");
+        toast.success("Student details updated!");
         setLoading(false);
         navigate(
           `/dashboard/student-details/${location.state.studentData._id}`
         );
       } catch (error) {
         setLoading(false);
-        const errMsg = error.response?.data?.error || error.response?.data?.msg || "Something went wrong...";
+        const errMsg =
+          error.response?.data?.error ||
+          error.response?.data?.msg ||
+          "Something went wrong...";
         toast.error(errMsg);
       }
     } else {
@@ -125,91 +126,123 @@ export default function AddStudent() {
         setAvatar(null);
         setAvatarUrl("");
         setBatchId("");
-        fileRef.current.value = null;
+        if (fileRef.current) fileRef.current.value = null;
       } catch (error) {
         setLoading(false);
-        const errMsg = error.response?.data?.error || error.response?.data?.msg || "Something went wrong...";
+        const errMsg =
+          error.response?.data?.error ||
+          error.response?.data?.msg ||
+          "Something went wrong...";
         toast.error(errMsg);
       }
     }
   };
+
   return (
     <div className="student-container">
-      <form onSubmit={submitHandler} className="student-form">
+      <form
+        onSubmit={submitHandler}
+        className="student-form student-form-compact"
+      >
         <h1>{location.state ? "Update Student" : "Add New Student"}</h1>
 
-        <label>Student Name</label>
-        <input
-          type="text"
-          value={studentName}
-          onChange={(e) => setStudentName(e.target.value)}
-          required
-        />
+        <div className="form-split-grid">
+          <div className="form-fields-col">
+            <div className="form-row-2">
+              <div className="field-group">
+                <label>Student Name</label>
+                <input
+                  type="text"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                  placeholder="Full name"
+                  required
+                />
+              </div>
 
-        <label>Phone</label>
-        <input
-          type="text"
-          value={phone}
-          maxLength={10}
-          onChange={(e) => {
-            const value = e.target.value.replace(/\D/g, "");
-            setPhone(value);
-          }}
-          required
-        />
+              <div className="field-group">
+                <label>Phone</label>
+                <input
+                  type="text"
+                  value={phone}
+                  maxLength={10}
+                  placeholder="10-digit number"
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, "");
+                    setPhone(value);
+                  }}
+                  required
+                />
+              </div>
+            </div>
 
-        <label>Date of Birth (DD-MM-YYYY)</label>
-        <input
-          type="text"
-          value={dob}
-          placeholder="DD-MM-YYYY"
-          onChange={(e) => {
-            let v = e.target.value.replace(/[^\d]/g, "");
-            if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
-            if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
-            setDob(v);
-          }}
-          required
-        />
+            <div className="form-row-2">
+              <div className="field-group">
+                <label>Date of Birth (DD-MM-YYYY)</label>
+                <input
+                  type="text"
+                  value={dob}
+                  placeholder="DD-MM-YYYY"
+                  onChange={(e) => {
+                    let v = e.target.value.replace(/[^\d]/g, "");
+                    if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
+                    if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5, 9);
+                    setDob(v);
+                  }}
+                  required
+                />
+              </div>
 
-        <label>Address</label>
-        <textarea
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-          required
-        ></textarea>
+              <div className="field-group">
+                <label>Select Batch</label>
+                <select
+                  className="batch-select"
+                  value={batchId}
+                  onChange={(e) => setBatchId(e.target.value)}
+                  required
+                  disabled={location.state ? true : false}
+                >
+                  <option value="">-- Select Batch --</option>
+                  {batchList.map((batch) => (
+                    <option key={batch._id} value={batch._id}>
+                      {batch.batchName}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-        <label>Select Batch</label>
-        <select
-          className="batch-select"
-          value={batchId}
-          onChange={(e) => setBatchId(e.target.value)}
-          required
-          disabled={location.state ? true : false}
-        >
-          <option value="">-- Select Batch --</option>
-          {batchList.map((batch) => (
-            <option key={batch._id} value={batch._id}>
-              {batch.batchName}
-            </option>
-          ))}
-        </select>
+            <div className="field-group">
+              <label>Address</label>
+              <textarea
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Student address"
+                required
+              ></textarea>
+            </div>
+          </div>
 
-        <label>Upload Avatar</label>
-        <input
-          type="file"
-          accept="image/*"
-          ref={fileRef}
-          onChange={handleAvatar}
-          required={!location.state}
-        />
-        {avatarUrl && (
-          <img src={avatarUrl} alt="avatar" className="preview-img" style={{ marginTop: '10px' }} />
-        )}
+          <div className="form-media-col">
+            <label>Upload Photo</label>
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileRef}
+              onChange={handleAvatar}
+              required={!location.state}
+            />
+            {avatarUrl ? (
+              <img src={avatarUrl} alt="avatar" className="preview-img" />
+            ) : (
+              <div className="media-placeholder">Photo Preview</div>
+            )}
+          </div>
+        </div>
 
-        <button type="submit" className="student-btn">
+        <button type="submit" className="student-btn" disabled={loading}>
           {loading && <Circles className="loading" />}
-          Submit
+          {location.state ? "Update Student" : "Add Student"}
         </button>
       </form>
     </div>

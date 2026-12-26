@@ -40,15 +40,15 @@ const TestimonialsSection = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.08, duration: 0.35 }}
-              className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-indigo-100 shadow-sm hover:shadow-xl transition-all text-left"
+              className="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-indigo-100 shadow-sm hover:shadow-xl transition-all text-left p-3 sm:p-4 flex items-center justify-center"
             >
               <img
                 src={item.src}
                 alt={item.caption}
                 loading="lazy"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-contain rounded-xl group-hover:scale-[1.03] transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4 pointer-events-none">
                 <span className="text-white font-semibold text-sm">
                   {item.caption}
                 </span>
