@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Award } from "lucide-react";
+import ChemistryBackdrop from "./ChemistryBackdrop";
 
 const highSchoolStudents = [
   {
@@ -97,11 +98,7 @@ const StudentGrid = ({ title, subtitle, students, colsClass }) => (
 
 const ResultsGrid = () => (
   <section id="results" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-surface">
-    <div className="pointer-events-none absolute top-10 left-1/4 w-80 h-80 bg-violet-200/40 rounded-full blur-3xl animate-blob" />
-    <div
-      className="pointer-events-none absolute bottom-10 right-1/4 w-80 h-80 bg-pink-200/35 rounded-full blur-3xl animate-blob"
-      style={{ animationDelay: "4s" }}
-    />
+    <ChemistryBackdrop variant="light" section="results" />
     <div className="max-w-7xl mx-auto relative z-10">
       <div className="mb-12">
         <span className="inline-block text-xs font-bold uppercase tracking-widest text-fuchsia-600 bg-fuchsia-50 px-3 py-1 rounded-full mb-3">

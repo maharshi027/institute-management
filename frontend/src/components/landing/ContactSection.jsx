@@ -3,6 +3,7 @@ import axios from "axios";
 import { MapPin, Phone, Mail, Loader2, Send, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
+import ChemistryBackdrop from "./ChemistryBackdrop";
 
 const INQUIRY_BASE_URL =
   import.meta.env.VITE_INQUIRY_API_URL ||
@@ -67,11 +68,7 @@ const ContactSection = () => {
       id="contact"
       className="py-20 px-4 sm:px-6 bg-gradient-to-br from-violet-700 via-indigo-700 to-indigo-900 text-white relative overflow-hidden"
     >
-      <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-fuchsia-500/25 rounded-full blur-3xl animate-blob" />
-      <div
-        className="pointer-events-none absolute -bottom-28 -left-20 w-80 h-80 bg-sky-400/20 rounded-full blur-3xl animate-blob"
-        style={{ animationDelay: "6s" }}
-      />
+      <ChemistryBackdrop variant="dark" section="contact" />
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 relative z-10 items-start">
         <motion.div
           initial={{ opacity: 0, x: -24 }}

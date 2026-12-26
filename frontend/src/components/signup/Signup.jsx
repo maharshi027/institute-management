@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import signupImg from "../../assets/inst.webp";
+import ChemistryBackdrop from "../landing/ChemistryBackdrop";
 
 const Signup = () => {
   const navigate = useNavigate();
@@ -71,8 +72,7 @@ const Signup = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex flex-col justify-center items-center px-4 py-8 relative overflow-hidden">
-      <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 bg-fuchsia-300/35 rounded-full blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -left-20 w-80 h-80 bg-indigo-300/40 rounded-full blur-3xl" />
+      <ChemistryBackdrop variant="light" section="auth" />
 
       <div className="w-full max-w-4xl relative z-10">
         <Link

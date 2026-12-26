@@ -7,6 +7,7 @@ import {
   Clock,
   LayoutDashboard,
 } from "lucide-react";
+import ChemistryBackdrop from "./ChemistryBackdrop";
 
 const features = [
   {
@@ -55,11 +56,7 @@ const features = [
 
 const FeaturesSection = () => (
   <section id="features" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-white">
-    <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-indigo-100/70 rounded-full blur-3xl animate-blob" />
-    <div
-      className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 bg-fuchsia-100/60 rounded-full blur-3xl animate-blob"
-      style={{ animationDelay: "5s" }}
-    />
+    <ChemistryBackdrop variant="light" section="features" />
     <div className="max-w-7xl mx-auto relative z-10">
       <div className="text-center mb-14">
         <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">

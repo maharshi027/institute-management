@@ -4,6 +4,7 @@ import { X, ZoomIn } from "lucide-react";
 import poster from "../../assets/coaching/poster.jpeg";
 import poster1 from "../../assets/coaching/poster1.jpeg";
 import poster2 from "../../assets/coaching/poster2.jpeg";
+import ChemistryBackdrop from "./ChemistryBackdrop";
 
 const posterImages = [
   { id: 1, src: poster, caption: "Board Result Highlights" },
@@ -15,8 +16,9 @@ const TestimonialsSection = () => {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="testimonials" className="py-20 sm:py-24 px-4 sm:px-6 bg-surface">
-      <div className="max-w-7xl mx-auto">
+    <section id="testimonials" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-surface">
+      <ChemistryBackdrop variant="light" section="testimonials" />
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-12">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-fuchsia-600 bg-fuchsia-50 px-3 py-1 rounded-full mb-3">
             Wall of Pride

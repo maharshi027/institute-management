@@ -5,6 +5,7 @@ import classroomMain from "../../assets/coaching/classsroom.jpeg";
 import classroom1 from "../../assets/coaching/classroom1.jpeg";
 import classroom2 from "../../assets/coaching/classroom2.jpeg";
 import classroom3 from "../../assets/coaching/classroom3.jpeg";
+import ChemistryBackdrop from "./ChemistryBackdrop";
 
 const images = [
   { src: classroomMain, alt: "Main Chemistry Classroom Session" },
@@ -17,8 +18,9 @@ const GallerySection = () => {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="gallery" className="py-20 sm:py-24 px-4 sm:px-6 bg-white">
-      <div className="max-w-7xl mx-auto">
+    <section id="gallery" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-white">
+      <ChemistryBackdrop variant="light" section="gallery" />
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-12">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
             Campus Life
