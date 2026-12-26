@@ -8,6 +8,7 @@ import batchRouter from "./src/routes/batch.routes.js";
 import studentRouter from "./src/routes/student.routes.js";
 import feeRouter from "./src/routes/fee.routes.js";
 import homeRouter from "./src/routes/home.routes.js";
+import inquiryRouter from "./src/routes/inquiry.routes.js";
 
 dotenv.config();
 
@@ -32,6 +33,7 @@ app.use("/user", userRouter);
 app.use("/batch", batchRouter);
 app.use("/student", studentRouter);
 app.use("/fee", feeRouter);
+app.use("/api", inquiryRouter);
 app.use("/", homeRouter);
 
 // Simple ping route to keep the server awake
