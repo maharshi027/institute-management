@@ -132,7 +132,7 @@ const StudentDetail = () => {
     Unpaid: {
       badge: "bg-rose-100 text-rose-700 border-rose-200",
       icon: AlertCircle,
-      label: "Not Paid (Full Bakaya)",
+      label: "Not Paid",
     },
   }[paymentStatus];
   const StatusIcon = statusMeta.icon;
@@ -238,7 +238,7 @@ const StudentDetail = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-extrabold text-foreground flex items-center gap-2">
             <IndianRupee size={19} className="text-indigo-600" />
-            Fee Summary (Paid &amp; Bakaya)
+            Fee Summary
           </h2>
           {totalBatchFee > 0 && (
             <span className="text-xs font-semibold text-muted-foreground">
@@ -291,7 +291,7 @@ const StudentDetail = () => {
                     : "text-rose-700"
               }`}
             >
-              Left / Bakaya Fee
+              Remaining Fee
             </p>
             <p
               className={`text-2xl font-black mt-1 ${
@@ -376,7 +376,7 @@ const StudentDetail = () => {
         ) : (
           <div className="rounded-xl border border-dashed border-rose-200 bg-rose-50/60 p-6 text-center text-sm text-rose-700 font-medium">
             No payments recorded yet — full fee of ₹{" "}
-            {totalBatchFee.toLocaleString("en-IN")} is bakaya (pending).
+            {totalBatchFee.toLocaleString("en-IN")} is remaining.
           </div>
         )}
       </div>
