@@ -1,109 +1,121 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import "./fee.css";
 import axios from "axios";
 import { toast } from "react-toastify";
 
 const PaymentHistory = () => {
   const [paymentList, setPaymentList] = useState([]);
-  const [filteredList, setFilteredList] = useState([]);
-
   const [search, setSearch] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
-
   const [page, setPage] = useState(1);
   const rowsPerPage = 10;
 
   useEffect(() => {
+    const getPaymentList = async () => {
+      try {
+        const res = await axios.get(
+          `${import.meta.env.VITE_REACT_BACKEND_URL}/fee/paymentHistory/`,
+          {
+            headers: {
+              Authorization: "Bearer " + localStorage.getItem("token"),
+            },
+          }
+        );
+
+        setPaymentList([...(res.data?.paymentHistory || [])].reverse());
+      } catch (err) {
+        console.error(err);
+        toast.error("Something went wrong");
+      }
+    };
+
     getPaymentList();
   }, []);
 
-  useEffect(() => {
-    applyFilters();
-  }, [search, fromDate, toDate, paymentList]);
+  const filteredList = useMemo(() => {
+    let data = paymentList;
 
-  const getPaymentList = async () => {
-    try {
-      const res = await axios.get(`${import.meta.env.VITE_REACT_BACKEND_URL}/fee/paymentHistory/`, {
-        headers: {
-          Authorization: "Bearer " + localStorage.getItem("token"),
-        },
-      });
-
-      setPaymentList((res.data?.paymentHistory || []).reverse());
-      setFilteredList(res.data?.paymentHistory || []);
-    } catch (err) {
-      console.log(err);
-      toast.error("Something went wrong");
-    }
-  };
-  const applyFilters = () => {
-    let data = [...paymentList];
-
-    // Search filter
     if (search.trim() !== "") {
-      data = data.filter((p) =>
-        p.studentName.toLowerCase().includes(search.toLowerCase())
+      const q = search.trim().toLowerCase();
+      data = data.filter(
+        (p) =>
+          (p.paidBy || "").toLowerCase().includes(q) ||
+          (p.phone || "").toLowerCase().includes(q) ||
+          (p.remarks || "").toLowerCase().includes(q)
       );
     }
 
-    // Date filter
     if (fromDate) {
-      data = data.filter((p) => new Date(p.date) >= new Date(fromDate));
-    }
-    if (toDate) {
-      data = data.filter((p) => new Date(p.date) <= new Date(toDate));
+      const start = new Date(fromDate);
+      start.setHours(0, 0, 0, 0);
+      data = data.filter((p) => new Date(p.createdAt) >= start);
     }
 
-    setFilteredList(data);
-    setPage(1); // reset page after filter
-  };
+    if (toDate) {
+      const end = new Date(toDate);
+      end.setHours(23, 59, 59, 999);
+      data = data.filter((p) => new Date(p.createdAt) <= end);
+    }
+
+    return data;
+  }, [search, fromDate, toDate, paymentList]);
 
   const resetFilters = () => {
     setSearch("");
     setFromDate("");
     setToDate("");
-    setFilteredList(paymentList);
+    setPage(1);
   };
 
-  const indexLast = page * rowsPerPage;
+  const totalPages = Math.max(1, Math.ceil(filteredList.length / rowsPerPage));
+  const safePage = Math.min(page, totalPages);
+  const indexLast = safePage * rowsPerPage;
   const indexFirst = indexLast - rowsPerPage;
-  const totalPages = Math.ceil(filteredList.length / rowsPerPage);
+  const currentRows = filteredList.slice(indexFirst, indexLast);
 
   return (
-    <div className="payment-container">
+    <div className="payment-container bg-white rounded-2xl border border-indigo-100 shadow-sm">
       <h2 className="title">Payment History</h2>
 
-      {/* ================= Filters Section ================ */}
       <div className="filters-section">
         <input
           type="text"
-          placeholder="Search student..."
+          placeholder="Search student, phone, or note..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           className="filter-input"
+          style={{ textTransform: "none", minWidth: "220px" }}
         />
 
         <input
           type="date"
           className="filter-input"
           value={fromDate}
-          onChange={(e) => setFromDate(e.target.value)}
+          onChange={(e) => {
+            setFromDate(e.target.value);
+            setPage(1);
+          }}
         />
 
         <input
           type="date"
           className="filter-input"
           value={toDate}
-          onChange={(e) => setToDate(e.target.value)}
+          onChange={(e) => {
+            setToDate(e.target.value);
+            setPage(1);
+          }}
         />
 
-        <button className="reset-btn" onClick={resetFilters}>
+        <button type="button" className="reset-btn" onClick={resetFilters}>
           Reset
         </button>
       </div>
 
-      {/* ================= Table Section ================= */}
       <div className="table-wrapper">
         <table className="payment-table">
           <thead>
@@ -117,19 +129,19 @@ const PaymentHistory = () => {
           </thead>
 
           <tbody>
-            {paymentList.length > 0 ? (
-              paymentList.map((p, index) => (
+            {currentRows.length > 0 ? (
+              currentRows.map((p, index) => (
                 <tr key={p._id || index}>
                   <td>{indexFirst + index + 1}</td>
                   <td>{p.paidBy}</td>
-                  <td>₹ {p.amount}</td>
+                  <td>₹ {Number(p.amount || 0).toLocaleString("en-IN")}</td>
                   <td>{new Date(p.createdAt).toLocaleDateString()}</td>
                   <td>{p.remarks || "-"}</td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="6" className="no-data">
+                <td colSpan="5" className="no-data">
                   No payment records found
                 </td>
               </tr>
@@ -138,28 +150,31 @@ const PaymentHistory = () => {
         </table>
       </div>
 
-      {/* ================= Pagination ================= */}
-      <div className="pagination">
-        <button
-          className="page-btn"
-          disabled={page === 1}
-          onClick={() => setPage(page - 1)}
-        >
-          Prev
-        </button>
+      {filteredList.length > 0 && (
+        <div className="pagination">
+          <button
+            type="button"
+            className="page-btn"
+            disabled={safePage === 1}
+            onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+          >
+            Prev
+          </button>
 
-        <span className="page-info">
-          Page {page} of {totalPages}
-        </span>
+          <span className="page-info">
+            Page {safePage} of {totalPages}
+          </span>
 
-        <button
-          className="page-btn"
-          disabled={page === totalPages}
-          onClick={() => setPage(page + 1)}
-        >
-          Next
-        </button>
-      </div>
+          <button
+            type="button"
+            className="page-btn"
+            disabled={safePage === totalPages}
+            onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 };

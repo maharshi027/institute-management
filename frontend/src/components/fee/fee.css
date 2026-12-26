@@ -1,82 +1,92 @@
 .fee-container {
-  max-width: 450px;
-  margin: 20px auto;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  max-width: 500px;
+  margin: 8px auto 24px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #e0e7ff;
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.06);
   background: #fff;
 }
 
 .fee-container h2 {
-  padding: 10px;
   text-align: center;
-  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e2440;
+  margin-bottom: 18px;
 }
 
 .fee-form .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 15px;
+  margin-bottom: 14px;
 }
 
 .form-group label {
-  font-size: 14px;
-  margin-bottom: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
 }
 
 .form-group input,
 .form-group textarea {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
-.batch-select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #cfcfcf;
-  border-radius: 8px;
-  font-size: 15px;
+  padding: 10px 14px;
+  border: 1px solid #c7d2fe;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 14px;
   outline: none;
-  transition: 0.2s;
+  transition: all 0.2s ease;
 }
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #6366f1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
 textarea {
-  resize: none;
-  height: 70px;
+  resize: vertical;
+  min-height: 75px;
 }
+
 .red-star {
-  color: red;
+  color: #e11d48;
   font-weight: bold;
 }
 
 /* =========================== Payment History ================================== */
 
 .payment-container {
-  padding: 20px;
+  padding: 24px;
   width: 100%;
 }
 
 .title {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 15px;
-  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e2440;
+  margin-bottom: 16px;
+  text-align: left;
 }
 
 .table-wrapper {
   overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #e0e7ff;
 }
 
 .payment-table {
   width: 100%;
   border-collapse: collapse;
   background: #fff;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  min-width: 540px;
 }
 
 .payment-table thead {
-  background: #0d6efd;
+  background: #4f46e5;
   color: #fff;
 }
 
@@ -84,54 +94,66 @@ textarea {
 .payment-table td {
   padding: 12px 16px;
   text-align: left;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.payment-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .payment-table tbody tr:hover {
-  background: #f4faff;
-  transition: 0.2s;
+  background: #eef2ff;
+  transition: 0.15s;
 }
 
 .no-data {
   text-align: center;
-  padding: 20px 0;
-  font-size: 16px;
-  color: #777;
+  padding: 28px 0;
+  font-size: 14px;
+  color: #64748b;
 }
-
-/* -------------------- filter on tables =================================== */
 
 .filters-section {
   display: flex;
   gap: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   flex-wrap: wrap;
 }
 
 .filter-input {
-  padding: 8px 10px;
-  border: 1px solid #b9b9b9;
-  border-radius: 5px;
+  padding: 9px 12px;
+  border: 1px solid #c7d2fe;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 13px;
   outline: none;
-  text-transform: uppercase;
+}
+
+.filter-input:focus {
+  border-color: #6366f1;
+  background: #ffffff;
 }
 
 .reset-btn {
-  padding: 8px 15px;
-  background: #ff4d4d;
+  padding: 9px 16px;
+  background: #e11d48;
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .reset-btn:hover {
-  background: #e63939;
+  background: #be123c;
 }
 
-/* --------------------- pagination -------------------------- */
 .pagination {
-  margin-top: 15px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -139,18 +161,23 @@ textarea {
 }
 
 .page-btn {
-  padding: 6px 12px;
-  border: 1px solid #999;
+  padding: 7px 14px;
+  border: 1px solid #c7d2fe;
   background: white;
+  color: #4338ca;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 10px;
 }
 
 .page-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .page-info {
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
 }

@@ -1,49 +1,105 @@
-:root {
-  --bg-color: #c9d6ef;
-  --box-color: #ffffff;
-  --text-color: #33394c;
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
 
-  --primary-1: #4e7cff;
-  --primary-2: #7033ff;
-  --primary-3: #f65164;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 40% 98%;
+    --foreground: 236 45% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 236 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 236 45% 15%;
+
+    --primary: 250 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 80% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 30% 93%;
+    --muted-foreground: 236 15% 40%;
+
+    --accent: 320 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 30% 88%;
+    --input: 230 30% 85%;
+    --ring: 250 85% 60%;
+
+    --radius: 1rem;
+
+    --gold: 45 93% 47%;
+    --gold-light: 45 93% 95%;
+    --gold-border: 45 60% 85%;
+
+    --surface: 232 45% 96%;
+
+    /* Legacy CSS variables used by portal sub-pages */
+    --bg-color: #eef2ff;
+    --box-color: #ffffff;
+    --text-color: #1e2440;
+    --primary-1: #4f46e5;
+    --primary-2: #6d28d9;
+    --primary-3: #e11d48;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  border: none;
-  outline: none;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 }
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: var(--text-color);
+
+/* Shared helper classes for portal forms/buttons */
+.loading {
+  height: 20px;
+  width: 20px;
 }
+
 .btn {
   background-color: var(--primary-3);
-  width: 80%;
-  display: flex;
+  width: 100%;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   color: #fff;
   border-radius: 10px;
-  height: 45px;
-  font-size: 20px;
-  gap: 10px;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  gap: 8px;
   border: none;
-}
-.btn:hover {
-  background-color: var(--primary-1);
-  transition: 1s;
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.loading {
-  height: 24px;
-  width: 24px;
+.btn:hover {
+  background-color: var(--primary-1);
 }
+
 .link {
   color: var(--primary-2);
   text-decoration: none;
-  margin-top: 15px;
 }

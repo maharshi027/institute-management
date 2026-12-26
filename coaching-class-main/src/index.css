@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 40% 98%;
+    --foreground: 236 45% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 236 45% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 236 45% 15%;
+
+    --primary: 250 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 80% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 30% 92%;
+    --muted-foreground: 236 15% 40%;
+
+    --accent: 320 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 30% 85%;
+    --input: 230 30% 85%;
+    --ring: 250 85% 60%;
+
+    --radius: 1rem;
+
+    --gold: 45 93% 47%;
+    --gold-light: 45 93% 95%;
+    --gold-border: 45 60% 85%;
+
+    --surface: 232 40% 96%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 236 40% 6%;
+    --foreground: 230 40% 95%;
+    --card: 236 35% 10%;
+    --card-foreground: 230 40% 95%;
+    --popover: 236 35% 10%;
+    --popover-foreground: 230 40% 95%;
+    --primary: 250 85% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 290 80% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 236 35% 15%;
+    --muted-foreground: 230 20% 70%;
+    --accent: 320 85% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 236 35% 15%;
+    --input: 236 35% 15%;
+    --ring: 250 85% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
