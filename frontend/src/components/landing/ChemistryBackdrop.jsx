@@ -155,28 +155,30 @@ const ChemistryBackdrop = ({ variant = "light", section = "hero" }) => {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-visible"
       aria-hidden="true"
     >
-      {/* Subtle fading dot grid */}
-      <div
-        className={`absolute inset-0 bg-dot-grid ${isDark ? "opacity-25 invert" : "opacity-55"}`}
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 100%)",
-        }}
-      />
+      {/* Only show inner dot grid on dark/auth backdrops so light landing shares one continuous grid */}
+      {isDark || section === "auth" ? (
+        <div
+          className={`absolute inset-0 bg-dot-grid ${isDark ? "opacity-25 invert" : "opacity-55"}`}
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 50%, black 25%, transparent 100%)",
+          }}
+        />
+      ) : null}
 
-      {/* Drifting aurora blobs */}
-      <div className={`absolute -top-24 -left-24 w-80 h-80 rounded-full filter blur-3xl animate-blob ${blobA}`} />
+      {/* Drifting aurora blobs — softer & wider so they cross section boundaries seamlessly */}
+      <div className={`absolute -top-24 -left-24 w-96 h-96 rounded-full filter blur-3xl animate-blob ${blobA}`} />
       <div
-        className={`absolute -bottom-24 -right-24 w-96 h-96 rounded-full filter blur-3xl animate-blob ${blobB}`}
+        className={`absolute -bottom-24 -right-24 w-[28rem] h-[28rem] rounded-full filter blur-3xl animate-blob ${blobB}`}
         style={{ animationDelay: "3.5s" }}
       />
       <div
-        className={`absolute top-1/2 left-1/3 w-72 h-72 rounded-full filter blur-3xl animate-blob ${blobC}`}
+        className={`absolute top-1/3 left-1/3 w-80 h-80 rounded-full filter blur-3xl animate-blob ${blobC}`}
         style={{ animationDelay: "7s" }}
       />
 
@@ -252,7 +254,7 @@ const ChemistryBackdrop = ({ variant = "light", section = "hero" }) => {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className={`hidden sm:inline-flex items-center px-2.5 py-1 rounded-full border backdrop-blur-xs font-mono font-bold text-xs tracking-wide select-none ${formulaClass}`}
+          className={`hidden sm:inline-flex absolute items-center px-2.5 py-1 rounded-full border backdrop-blur-sm font-mono font-bold text-xs tracking-wide select-none ${formulaClass}`}
         >
           {f.text}
         </motion.span>

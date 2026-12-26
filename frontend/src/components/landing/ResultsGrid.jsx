@@ -97,7 +97,7 @@ const StudentGrid = ({ title, subtitle, students, colsClass }) => (
 );
 
 const ResultsGrid = () => (
-  <section id="results" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-surface">
+  <section id="results" className="relative py-20 sm:py-24 px-4 sm:px-6 bg-transparent">
     <ChemistryBackdrop variant="light" section="results" />
     <div className="max-w-7xl mx-auto relative z-10">
       <div className="mb-12">

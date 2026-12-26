@@ -66,9 +66,24 @@ const ContactSection = () => {
   return (
     <section
       id="contact"
-      className="py-20 px-4 sm:px-6 bg-gradient-to-br from-violet-700 via-indigo-700 to-indigo-900 text-white relative overflow-hidden"
+      className="relative pt-28 pb-20 px-4 sm:px-6 bg-transparent text-white overflow-hidden"
     >
-      <ChemistryBackdrop variant="dark" section="contact" />
+      {/* Smooth curved top transition blending seamlessly from the light canvas */}
+      <svg
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute top-0 left-0 w-full h-16 sm:h-24 text-violet-700"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,64 C320,120 720,0 1120,64 C1280,90 1380,76 1440,52 L1440,120 L0,120 Z"
+          fill="currentColor"
+        />
+      </svg>
+      <div className="pointer-events-none absolute inset-x-0 top-16 sm:top-24 bottom-0 bg-gradient-to-b from-violet-700 via-indigo-800 to-indigo-950" />
+      <div className="pointer-events-none absolute inset-x-0 top-16 sm:top-24 bottom-0 overflow-hidden">
+        <ChemistryBackdrop variant="dark" section="contact" />
+      </div>
       <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 relative z-10 items-start">
         <motion.div
           initial={{ opacity: 0, x: -24 }}

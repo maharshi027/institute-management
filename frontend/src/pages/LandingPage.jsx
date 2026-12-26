@@ -18,13 +18,23 @@ const LandingPage = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background font-sans antialiased text-foreground overflow-x-clip">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 font-sans antialiased text-foreground overflow-x-clip relative">
+      <div
+        className="pointer-events-none fixed inset-0 bg-dot-grid opacity-45 z-0"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 50%, black 25%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 50%, black 25%, transparent 100%)",
+        }}
+        aria-hidden="true"
+      />
       <motion.div
         style={{ scaleX, transformOrigin: "0% 50%" }}
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-indigo-500 z-[60]"
       />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <FeaturesSection />
         <ResultsGrid />

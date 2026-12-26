@@ -16,7 +16,7 @@ const TestimonialsSection = () => {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="testimonials" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-surface">
+    <section id="testimonials" className="relative py-20 sm:py-24 px-4 sm:px-6 bg-transparent">
       <ChemistryBackdrop variant="light" section="testimonials" />
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-12">

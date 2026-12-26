@@ -18,7 +18,7 @@ const infoItems = [
 ];
 
 const AboutSection = () => (
-  <section id="about" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-white">
+  <section id="about" className="relative py-20 sm:py-24 px-4 sm:px-6 bg-transparent">
     <ChemistryBackdrop variant="light" section="about" />
     <div className="max-w-7xl mx-auto relative z-10">
       <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mb-16">

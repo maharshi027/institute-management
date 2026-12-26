@@ -55,7 +55,7 @@ const features = [
 ];
 
 const FeaturesSection = () => (
-  <section id="features" className="relative overflow-hidden py-20 sm:py-24 px-4 sm:px-6 bg-white">
+  <section id="features" className="relative py-20 sm:py-24 px-4 sm:px-6 bg-transparent">
     <ChemistryBackdrop variant="light" section="features" />
     <div className="max-w-7xl mx-auto relative z-10">
       <div className="text-center mb-14">
@@ -89,7 +89,7 @@ const FeaturesSection = () => (
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.06, duration: 0.4 }}
-              className="bg-slate-50/70 p-7 rounded-2xl border border-indigo-100/70 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 transition-all duration-300"
+              className="bg-white/80 backdrop-blur-sm p-7 rounded-2xl border border-indigo-100/80 hover:bg-white hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 transition-all duration-300"
             >
               <div
                 className={`w-12 h-12 rounded-xl flex items-center justify-center mb-5 ${feature.tint}`}

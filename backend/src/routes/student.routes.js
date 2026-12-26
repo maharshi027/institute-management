@@ -60,7 +60,7 @@ router.get("/all-students", verifyJWT, async (req, res) => {
 
   try {
     const getAllStudents = await Student.find({ userId }).select(
-      "_id userId studentName phone dob address studentId avatarUrl avatarId"
+      "_id userId studentName phone dob address studentId batchId avatarUrl avatarId"
     );
 
     return res.status(200).json({
@@ -69,6 +69,55 @@ router.get("/all-students", verifyJWT, async (req, res) => {
   } catch (err) {
     res.status(500).json({
       error: err,
+    });
+  }
+});
+
+// ----------------------- find student(s) & enrolled batch(es) by phone ----------------
+
+router.get("/by-phone/:phone", verifyJWT, async (req, res) => {
+  const userId = req.user.userId;
+  const phone = String(req.params.phone || "").replace(/\D/g, "");
+
+  if (phone.length !== 10) {
+    return res.status(400).json({
+      error: "Please provide a valid 10-digit phone number",
+      students: [],
+    });
+  }
+
+  try {
+    const matchedStudents = await Student.find({ userId, phone }).select(
+      "_id studentName phone batchId avatarUrl"
+    );
+
+    if (!matchedStudents.length) {
+      return res.status(200).json({ students: [] });
+    }
+
+    const batchIds = [...new Set(matchedStudents.map((s) => s.batchId).filter(Boolean))];
+    const batches = await Batch.find({ _id: { $in: batchIds }, userId }).select(
+      "_id batchName price"
+    );
+    const batchMap = new Map(batches.map((b) => [b._id.toString(), b]));
+
+    const enriched = matchedStudents.map((s) => {
+      const batch = batchMap.get(String(s.batchId));
+      return {
+        _id: s._id,
+        studentName: s.studentName,
+        phone: s.phone,
+        batchId: s.batchId,
+        batchName: batch?.batchName || "Unknown Batch",
+        batchPrice: batch?.price ?? null,
+        avatarUrl: s.avatarUrl,
+      };
+    });
+
+    return res.status(200).json({ students: enriched });
+  } catch (err) {
+    return res.status(500).json({
+      error: err.message || "Failed to look up student by phone",
     });
   }
 });

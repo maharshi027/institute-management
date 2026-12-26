@@ -24,7 +24,7 @@ const HeroSection = () => {
   const isLoggedIn = Boolean(localStorage.getItem("token"));
 
   return (
-    <section className="relative pt-36 sm:pt-44 pb-24 px-4 sm:px-6 overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <section className="relative pt-36 sm:pt-44 pb-20 px-4 sm:px-6 bg-transparent">
       <ChemistryBackdrop />
 
       {/* Floating chemistry formula badges (desktop only) */}
