@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "react-toastify";
 import {
@@ -140,24 +141,30 @@ const Home = () => {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {kpis.map((card) => {
+        {kpis.map((card, index) => {
           const Icon = card.icon;
           return (
-            <Link
+            <motion.div
               key={card.label}
-              to={card.to}
-              className={`group rounded-2xl p-6 text-white bg-gradient-to-br ${card.gradient} shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-between`}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.06, duration: 0.3 }}
             >
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
-                  {card.label}
-                </p>
-                <p className="text-3xl font-black mt-2">{card.value}</p>
-              </div>
-              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-105 transition-transform">
-                <Icon size={24} />
-              </div>
-            </Link>
+              <Link
+                to={card.to}
+                className={`group rounded-2xl p-6 text-white bg-gradient-to-br ${card.gradient} shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-between`}
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+                    {card.label}
+                  </p>
+                  <p className="text-3xl font-black mt-2">{card.value}</p>
+                </div>
+                <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Icon size={24} />
+                </div>
+              </Link>
+            </motion.div>
           );
         })}
       </div>

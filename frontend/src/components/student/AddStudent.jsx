@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import { motion } from "framer-motion";
 import "./student.css";
 import { Circles } from "react-loading-icons";
 import { toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
+import { UserSquare2, X } from "lucide-react";
 
 export default function AddStudent() {
   const [studentName, setStudentName] = useState("");
@@ -22,8 +24,21 @@ export default function AddStudent() {
     const file = e.target.files[0];
     if (!file) return;
     setAvatar(file);
-    setAvatarUrl(URL.createObjectURL(file));
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setAvatarUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   };
+
+  const clearAvatar = () => {
+    setAvatar(null);
+    setAvatarUrl(location.state ? location.state.studentData.avatarUrl : "");
+    if (fileRef.current) fileRef.current.value = "";
+  };
+
   const navigate = useNavigate();
 
   const [batchList, setBatchList] = useState([]);
@@ -126,7 +141,7 @@ export default function AddStudent() {
         setAvatar(null);
         setAvatarUrl("");
         setBatchId("");
-        if (fileRef.current) fileRef.current.value = null;
+        if (fileRef.current) fileRef.current.value = "";
       } catch (error) {
         setLoading(false);
         const errMsg =
@@ -140,11 +155,20 @@ export default function AddStudent() {
 
   return (
     <div className="student-container">
-      <form
+      <motion.form
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
         onSubmit={submitHandler}
-        className="student-form student-form-compact"
+        className="student-form"
       >
-        <h1>{location.state ? "Update Student" : "Add New Student"}</h1>
+        <div className="form-header-bar">
+          <h1>{location.state ? "Update Student" : "Add New Student"}</h1>
+          <p className="form-subtitle">
+            Enter student details, assign a batch, and attach a passport-size
+            photo.
+          </p>
+        </div>
 
         <div className="form-split-grid">
           <div className="form-fields-col">
@@ -212,19 +236,19 @@ export default function AddStudent() {
               </div>
             </div>
 
-            <div className="field-group">
+            <div className="field-group field-grow">
               <label>Address</label>
               <textarea
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="Student address"
+                placeholder="Complete residential address"
                 required
               ></textarea>
             </div>
           </div>
 
-          <div className="form-media-col">
-            <label>Upload Photo</label>
+          <div className="form-media-col passport-col">
+            <label>Student Photo (Passport Size)</label>
             <input
               type="file"
               accept="image/*"
@@ -232,19 +256,40 @@ export default function AddStudent() {
               onChange={handleAvatar}
               required={!location.state}
             />
-            {avatarUrl ? (
-              <img src={avatarUrl} alt="avatar" className="preview-img" />
-            ) : (
-              <div className="media-placeholder">Photo Preview</div>
+            <div className="passport-preview-box">
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt="Student passport preview"
+                  className="preview-img"
+                />
+              ) : (
+                <div className="media-placeholder-inner">
+                  <UserSquare2 size={34} />
+                  <span>Passport Photo</span>
+                  <small>3 : 4 Preview</small>
+                </div>
+              )}
+            </div>
+            {avatar && (
+              <button
+                type="button"
+                onClick={clearAvatar}
+                className="clear-media-btn"
+              >
+                <X size={14} /> Remove photo
+              </button>
             )}
           </div>
         </div>
 
-        <button type="submit" className="student-btn" disabled={loading}>
-          {loading && <Circles className="loading" />}
-          {location.state ? "Update Student" : "Add Student"}
-        </button>
-      </form>
+        <div className="form-footer-bar">
+          <button type="submit" className="student-btn" disabled={loading}>
+            {loading && <Circles className="loading" />}
+            {location.state ? "Update Student" : "Add Student"}
+          </button>
+        </div>
+      </motion.form>
     </div>
   );
 }

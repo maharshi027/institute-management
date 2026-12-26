@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import { motion } from "framer-motion";
 import "./batch.css";
 import { Circles } from "react-loading-icons";
 import { toast } from "react-toastify";
 import { useLocation, useNavigate } from "react-router-dom";
+import { ImagePlus, X } from "lucide-react";
 
 export default function AddBatch() {
   const [batchName, setBatchName] = useState("");
@@ -44,7 +46,19 @@ export default function AddBatch() {
     const file = e.target.files[0];
     if (!file) return;
     setThumbnail(file);
-    setThumbnailUrl(URL.createObjectURL(file));
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setThumbnailUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const clearThumbnail = () => {
+    setThumbnail(null);
+    setThumbnailUrl(location.state ? location.state.batchData.thumbnailUrl : "");
+    if (fileRef.current) fileRef.current.value = "";
   };
 
   const submitHandler = async (e) => {
@@ -152,8 +166,19 @@ export default function AddBatch() {
 
   return (
     <div className="add-batch-container">
-      <form onSubmit={submitHandler} className="batch-form batch-form-compact">
-        <h1>{location.state ? "Edit Batch" : "Add New Batch"}</h1>
+      <motion.form
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        onSubmit={submitHandler}
+        className="batch-form"
+      >
+        <div className="form-header-bar">
+          <h1>{location.state ? "Edit Batch" : "Add New Batch"}</h1>
+          <p className="form-subtitle">
+            Fill in batch schedule, fee structure, and upload a cover image.
+          </p>
+        </div>
 
         <div className="form-split-grid">
           <div className="form-fields-col">
@@ -227,12 +252,12 @@ export default function AddBatch() {
               </div>
             </div>
 
-            <div className="field-group">
+            <div className="field-group field-grow">
               <label>Description</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Short overview of batch timings and syllabus"
+                placeholder="Short overview of batch timings, chapters, and goals"
                 required
               />
             </div>
@@ -247,23 +272,39 @@ export default function AddBatch() {
               onChange={handleThumbnail}
               required={!location.state}
             />
-            {thumbnailUrl ? (
-              <img
-                src={thumbnailUrl}
-                alt="thumbnail"
-                className="thumbnail-preview"
-              />
-            ) : (
-              <div className="media-placeholder">Thumbnail Preview</div>
+            <div className="batch-preview-box">
+              {thumbnailUrl ? (
+                <img
+                  src={thumbnailUrl}
+                  alt="Batch thumbnail preview"
+                  className="thumbnail-preview"
+                />
+              ) : (
+                <div className="media-placeholder-inner">
+                  <ImagePlus size={28} />
+                  <span>Thumbnail Preview</span>
+                </div>
+              )}
+            </div>
+            {thumbnail && (
+              <button
+                type="button"
+                onClick={clearThumbnail}
+                className="clear-media-btn"
+              >
+                <X size={14} /> Remove selected image
+              </button>
             )}
           </div>
         </div>
 
-        <button type="submit" className="batch-btn" disabled={loading}>
-          {loading && <Circles className="loading" />}
-          {location.state ? "Update Batch" : "Create Batch"}
-        </button>
-      </form>
+        <div className="form-footer-bar">
+          <button type="submit" className="batch-btn" disabled={loading}>
+            {loading && <Circles className="loading" />}
+            {location.state ? "Update Batch" : "Create Batch"}
+          </button>
+        </div>
+      </motion.form>
     </div>
   );
 }
