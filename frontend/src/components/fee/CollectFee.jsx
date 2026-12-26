@@ -1,20 +1,41 @@
 import { useEffect, useRef, useState } from "react";
 import "./fee.css";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { TailSpin } from "react-loading-icons";
 import { AlertCircle, CheckCircle2, Loader2, Search } from "lucide-react";
 
 const CollectFee = () => {
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [amount, setAmount] = useState("");
+  const location = useLocation();
+  const prefill = location.state?.prefill || null;
+
+  const [fullName, setFullName] = useState(prefill?.studentName || "");
+  const [phone, setPhone] = useState(prefill?.phone || "");
+  const [amount, setAmount] = useState(
+    prefill?.pendingFee > 0 ? String(prefill.pendingFee) : ""
+  );
   const [remarks, setRemarks] = useState("");
-  const [batchId, setBatchId] = useState("");
+  const [batchId, setBatchId] = useState(prefill?.batchId || "");
   const [batchList, setBatchList] = useState([]);
-  const [matchedStudents, setMatchedStudents] = useState([]);
-  const [lookupStatus, setLookupStatus] = useState("idle"); // idle | loading | found | multiple | not_found | error
+  const [matchedStudents, setMatchedStudents] = useState(
+    prefill?.batchId
+      ? [
+          {
+            _id: "prefill",
+            studentName: prefill.studentName,
+            phone: prefill.phone,
+            batchId: prefill.batchId,
+            batchName: prefill.batchName,
+            batchPrice: prefill.batchPrice,
+            avatarUrl: prefill.avatarUrl,
+          },
+        ]
+      : []
+  );
+  const [lookupStatus, setLookupStatus] = useState(
+    prefill?.batchId ? "found" : "idle"
+  ); // idle | loading | found | multiple | not_found | error
   const [loading, setLoading] = useState(false);
 
   const lookupReqRef = useRef(0);

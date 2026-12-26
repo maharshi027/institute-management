@@ -142,10 +142,26 @@ router.get("/student-details/:id", verifyJWT, async (req, res) => {
       phone: result.phone,
     });
     const batch = await Batch.findById(result.batchId);
+    const totalBatchFee = Number(batch?.price || 0);
+    const totalPaid = fees.reduce((sum, fee) => sum + Number(fee.amount || 0), 0);
+    const pendingFee = Math.max(0, totalBatchFee - totalPaid);
+    const paymentStatus =
+      totalBatchFee > 0 && pendingFee === 0
+        ? "Paid"
+        : totalPaid > 0
+          ? "Partial"
+          : "Unpaid";
+
     return res.status(200).json({
       studentDetails: result,
       feeDetails: fees,
       batchDetails: batch,
+      feeSummary: {
+        totalBatchFee,
+        totalPaid,
+        pendingFee,
+        paymentStatus,
+      },
     });
   } catch (err) {
     return res.status(500).json({
