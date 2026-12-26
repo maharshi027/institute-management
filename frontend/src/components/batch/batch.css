@@ -9,6 +9,7 @@
 .batch-form {
   width: 100%;
   max-width: 860px;
+  min-height: 500px;
   background: #ffffff;
   padding: 20px 24px;
   border-radius: 20px;
